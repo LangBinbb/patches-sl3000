@@ -1,0 +1,30 @@
+From: Your Name <xxx@shturl.>
+Date: Sat, 26 Dec 2026 17:00:00 +0800
+Subject: [PATCH 2/3] filogic: add SL-3000 eMMC profile
+
+---
+ target/linux/mediatek/image/filogic.mk | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
+index abc1234..def5678 100644
+--- a/target/linux/mediatek/image/filogic.mk
++++ b/target/linux/mediatek/image/filogic.mk
+@@ -XXX,6 +XXX,21 @@ define Device/xxx
+ endef
+ TARGET_DEVICES += xxx
+ 
++define Device/sl_sl-3000-emmc
++  DEVICE_VENDOR := SL
++  DEVICE_MODEL := SL-3000 eMMC
++  DEVICE_DTS := mt7981b-sl-3000-emmc
++  SUPPORTED_DEVICES := sl,3000-emmc
++  DEVICE_PACKAGES := kmod-mt7981-firmware kmod-mt7976-firmware \
++	kmod-usb3 kmod-mmc
++  IMAGES := emmc.img sysupgrade.bin
++  IMAGE/emmc.img := append-kernel | pad-to $$(KERNEL_SIZE) | append-rootfs | pad-rootfs
++  ARTIFACTS += bl31-uboot.fip preloader.bin
++endef
++TARGET_DEVICES += sl_sl-3000-emmc
++
+ # keep sorted
