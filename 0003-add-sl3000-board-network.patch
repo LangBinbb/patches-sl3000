@@ -1,0 +1,26 @@
+From: Your Name <xxx@shturl.>
+Date: Sat, 26 Dec 2026 17:00:00 +0800
+Subject: [PATCH 3/3] board: add SL-3000 network config
+
+---
+ .../mediatek/filogic/base-files/etc/board.d/02_network     | 18 ++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+index 111aaa..222bbb 100755
+--- a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
++++ b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+@@ -XX,6 +XX,24 @@ board_configure_interfaces() {
+ 	esac
+ }
+ 
++	case "$board" in
++	sl,3000-emmc)
++		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
++		ucidef_set_interface_macaddr "wan" "aa:bb:cc:dd:ee:01"
++		ucidef_set_interface_macaddr "lan" "aa:bb:cc:dd:ee:02"
++		;;
++	esac
++
+ 	;;
+ esac
