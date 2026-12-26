@@ -1,0 +1,94 @@
+From: Your Name <xxx@shturl.>
+Date: Sat, 26 Dec 2026 17:00:00 +0800
+Subject: [PATCH 1/3] add SL-3000 eMMC device tree
+
+Add device tree for SL-3000 eMMC (MT7981B)
+
+---
+ target/linux/mediatek/filogic/dts/mt7981b-sl-3000-emmc.dts | 120 +++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 target/linux/mediatek/filogic/dts/mt7981b-sl-3000-emmc.dts
+
+diff --git a/target/linux/mediatek/filogic/dts/mt7981b-sl-3000-emmc.dts b/target/linux/mediatek/filogic/dts/mt7981b-sl-3000-emmc.dts
+new file mode 100644
+index 000000000000..cafebabe
+--- /dev/null
++++ b/target/linux/mediatek/filogic/dts/mt7981b-sl-3000-emmc.dts
+@@ -0,0 +1,120 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "mt7981b.dtsi"
++
++/ {
++	model = "SL-3000 eMMC";
++	compatible = "sl,3000-emmc", "mediatek,mt7981b";
++
++	aliases {
++		led-boot = &led_status;
++		led-failsafe = &led_status;
++		led-running = &led_status;
++		led-upgrade = &led_status;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led_status: status {
++			label = "sl3000:blue:status";
++			gpios = <&pio 10 GPIO_ACTIVE_LOW>;
++		};
++	};
++
++	keys {
++		compatible = "gpio-keys";
++
++		reset {
++			label = "reset";
++			gpios = <&pio 11 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_RESTART>;
++		};
++	};
++};
++
++&uart0 {
++	status = "okay";
++};
++
++&eth {
++	status = "okay";
++
++	gmac0: mac@0 {
++		status = "okay";
++	};
++	gmac1: mac@1 {
++		status = "okay";
++	};
++};
++
++&switch {
++	status = "okay";
++};
++
++&mmc0 {
++	status = "okay";
++	bus-width = <8>;
++	non-removable;
++};
++
++&spi0 {
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <40000000>;
++	};
++};
++
++&wifi {
++	status = "okay";
++};
